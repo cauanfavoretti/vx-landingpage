@@ -67,6 +67,18 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
+// Identificação do deploy no console do navegador (F12 → Console), para
+// conferir qual versão está no ar. Na Vercel, as variáveis VERCEL_GIT_* e
+// VERCEL_ENV são preenchidas no build; rodando local, caem em "local".
+const buildInfo = {
+  commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? "local",
+  mensagem: (process.env.VERCEL_GIT_COMMIT_MESSAGE ?? "").split("\n")[0],
+  ambiente: process.env.VERCEL_ENV ?? "local",
+  build: new Date().toISOString(),
+};
+
+const buildLogScript = `try{var b=${JSON.stringify(buildInfo).replace(/</g, "\\u003c")};console.log("%c[VX LP]%c commit "+b.commit+" · build "+new Date(b.build).toLocaleString("pt-BR")+" · "+b.ambiente+(b.mensagem?" · "+b.mensagem:""),"color:#ff6b1a;font-weight:bold","")}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -78,6 +90,7 @@ export default function RootLayout({
             __html: `try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('js-anim');setTimeout(function(){if(!d.classList.contains('anim-ready'))d.classList.remove('js-anim')},6000)}}catch(e){}`,
           }}
         />
+        <script dangerouslySetInnerHTML={{ __html: buildLogScript }} />
       </head>
       <body
         className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrains.variable} antialiased`}
