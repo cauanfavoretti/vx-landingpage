@@ -11,6 +11,7 @@ const LINKS = [
   { href: "#metodo", label: "Método" },
   { href: "#servicos", label: "Serviços" },
   { href: "#resultados", label: "Resultados" },
+  { href: "#contato", label: "Contato" },
 ];
 
 export function Nav() {

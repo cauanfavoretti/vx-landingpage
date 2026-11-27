@@ -14,6 +14,19 @@ export function Input({ className, ...props }: React.ComponentProps<"input">) {
   );
 }
 
+export function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
+  return (
+    <textarea
+      className={cn(
+        "block min-h-[140px] w-full resize-y rounded-xl border border-white/10 bg-ink-900/70 px-4 py-3 text-[15px] leading-relaxed text-mist-100 outline-none transition-[border-color,background-color,box-shadow] duration-200 placeholder:text-mist-600",
+        "focus:border-orange-vx-400/70 focus:bg-ink-850 focus:ring-4 focus:ring-orange-vx-500/12",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
 export function Select({ className, ...props }: React.ComponentProps<"select">) {
   return (
     <select

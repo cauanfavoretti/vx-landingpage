@@ -8,6 +8,7 @@ import { Solution } from "@/components/sections/solution";
 import { Method } from "@/components/sections/method";
 import { Services } from "@/components/sections/services";
 import { Benefits } from "@/components/sections/benefits";
+import { ContactForm } from "@/components/sections/contact-form";
 import { Footer } from "@/components/sections/footer";
 
 export default function Home() {
@@ -24,6 +25,7 @@ export default function Home() {
         <Method />
         <Services />
         <Benefits />
+        <ContactForm />
       </main>
       <Footer />
     </>
